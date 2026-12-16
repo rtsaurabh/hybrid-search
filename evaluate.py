@@ -1,5 +1,7 @@
 import json
 from collections import defaultdict
+from index import load_corpus, build_index
+from bm25 import search
 
 
 def load_queries(path):
@@ -43,14 +45,11 @@ def recall_at_k(search_fn,queries,qrels,k=10):
 
 
 if __name__ == "__main__":
+    docs = load_corpus("data/scifact/corpus.jsonl")
+    index, doc_len = build_index(docs)
     queries = load_queries("data/scifact/queries.jsonl")
     qrels = load_qrels("data/scifact/qrels/test.tsv")
-    print(len(qrels), "test queries")
 
-    for query_id in list(qrels)[:3]:
-        print(queries[query_id], "->", qrels[query_id])
-    
-    fake = {"q1": [("A", 3), ("C", 2), ("D", 1)], "q2": [("F", 3), ("E", 2), ("G", 1)]}
-print(recall_at_k(lambda q, k: fake[q][:k],
-                  {"q1": "q1", "q2": "q2", "q3": "q3"},
-                  {"q1": {"A", "B"}, "q2": {"E"}}, 3))
+    bm25 = lambda q, k: search(q, index, doc_len, k=k)
+    for k in (1, 10, 100):
+        print(k, recall_at_k(bm25, queries, qrels, k))
