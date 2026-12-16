@@ -2,11 +2,14 @@ import json
 from collections import defaultdict
 from index import load_corpus, build_index
 from bm25 import search
+from sentence_transformers import SentenceTransformer
+from embed import embed_search
+import numpy as np
 
 
 def load_queries(path):
     queries = {}
-    with open(path, encoding="utf-8") as f:
+    with open(path,encoding="utf-8") as f:
         for line in f:
             d = json.loads(line)
             queries[d["_id"]] = d["text"]
@@ -50,6 +53,12 @@ if __name__ == "__main__":
     queries = load_queries("data/scifact/queries.jsonl")
     qrels = load_qrels("data/scifact/qrels/test.tsv")
 
-    bm25 = lambda q, k: search(q, index, doc_len, k=k)
+    bm25 = lambda q, k: search(q,index,doc_len,k=k)
     for k in (1, 10, 100):
-        print(k, recall_at_k(bm25, queries, qrels, k))
+        print(k, recall_at_k(bm25,queries,qrels,k))
+
+    model = SentenceTransformer("all-MiniLM-L6-v2")
+    M = np.load("data/emb.npy")
+    doc_ids = list(docs)
+    emb = lambda q, k: embed_search(q, model, doc_ids, M, k)
+    print("Embeddings recall@10:", recall_at_k(emb, queries, qrels, 10))

@@ -4,7 +4,7 @@ from collections import defaultdict
 from index import tokenize, build_index,load_corpus
 
 
-def search(query, index, doc_len, k=10, k1=1.5, b=0.75):
+def search(query,index,doc_len,k=10,k1=1.5,b=0.75):
     scores = defaultdict(float)  
     N=len(doc_len)
     avgl=sum(doc_len.values())/N
@@ -41,5 +41,5 @@ def search(query, index, doc_len, k=10, k1=1.5, b=0.75):
 if __name__ == "__main__":
     docs = load_corpus("data/scifact/corpus.jsonl")
     index, doc_len = build_index(docs)
-    for doc_id, score in search("vitamin d infection risk", index, doc_len, k=5):
+    for doc_id, score in search("vitamin d infection risk",index,doc_len,k=5):
         print(round(score, 2), docs[doc_id][:90])
