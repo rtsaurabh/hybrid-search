@@ -36,3 +36,5 @@ if __name__ == "__main__":
     index, doc_len = build_index(docs)
     print(len(docs), "docs,", len(index), "unique words")
     print(index["vitamin"][:5])
+
+    

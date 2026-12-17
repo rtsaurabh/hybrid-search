@@ -27,7 +27,7 @@ if __name__ == "__main__":
     doc_ids, M = embed_corpus(docs, model)
     np.save("data/emb.npy", M)
     print(M.shape)
-    for doc_id, score in embed_search("heart attack", model, doc_ids, M, 5):
-        print(round(float(score), 3), docs[doc_id][:90])
+    for doc_id, score in embed_search("heart attack",model,doc_ids,M,5):
+        print(round(float(score),3),docs[doc_id][:90])
 
     

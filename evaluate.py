@@ -54,13 +54,14 @@ if __name__ == "__main__":
     model = SentenceTransformer("all-MiniLM-L6-v2")
     M = np.load("data/emb.npy")
     doc_ids = list(docs)
-    emb = lambda q, k: embed_search(q, model, doc_ids, M, k)
-    print("Embeddings recall@10:", recall_at_k(emb, queries, qrels, 10))
+    emb = lambda q, k: embed_search(q,model,doc_ids,M,k)
+    print("Embeddings recall@10:", recall_at_k(emb,queries,qrels,10))
 
-    hyb = lambda q, k: hybrid_search(q, [bm25, emb], k)
-    print("Hybrid recall@10:", recall_at_k(hyb, queries, qrels, 10))
+    hyb = lambda q, k: hybrid_search(q,[bm25,emb],k)
+    print("Hybrid recall@10:", recall_at_k(hyb,queries,qrels,10))
 
     train = load_qrels("data/scifact/qrels/train.tsv")
     for depth in (10, 20, 50, 100):
-        h = lambda q, k: hybrid_search(q, [bm25, emb], k, depth)
-        print("train, depth", depth, recall_at_k(h, queries, train, 10))
+        h = lambda q, k: hybrid_search(q,[bm25,emb],k,depth)
+        print("train, depth",depth,recall_at_k(h,queries,train,10))
+        
