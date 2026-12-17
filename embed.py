@@ -3,8 +3,6 @@ from sentence_transformers import SentenceTransformer
 import heapq
 from index import load_corpus, build_index
 
-# model = SentenceTransformer("all-MiniLM-L6-v2")
-
 def embed_corpus(docs, model):
     ltexts=[]
     doc_ids=[]

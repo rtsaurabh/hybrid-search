@@ -18,7 +18,7 @@ def load_queries(path):
 
 
 def load_qrels(path):
-    qrels = defaultdict(set)      # query_id -> set of correct paper ids
+    qrels = defaultdict(set)     
     with open(path, encoding="utf-8") as f:
         next(f)                  
         for line in f:
@@ -30,13 +30,6 @@ def load_qrels(path):
 
 def recall_at_k(search_fn,queries,qrels,k=10):
     correct=0
-    # for query_id,text in queries.items():
-    #     out=search_fn(text,k)
-    #     set1=set(out.keys())
-    #     set2=qrels[query_id]
-    #     set3=set1.intersection(set2)
-    #     correct+=len(set3)/len(set2)
-
     for query_id,cset in qrels.items():
         out=search_fn(queries[query_id],k)
         oset=set()

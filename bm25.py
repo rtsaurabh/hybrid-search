@@ -9,16 +9,7 @@ def search(query,index,doc_len,k=10,k1=1.5,b=0.75):
     N=len(doc_len)
     avgl=sum(doc_len.values())/N
     tokens=tokenize(query)
-    # for word in tokens:
-    #     try:
-    #         index[word]
-    #         nt=len(index[word])
-    #         idf=math.log(1+(N-nt+0.5)/(nt+0.5))
-    #         freq=index[word]
-    #         for docs,ldoc in doc_len.items():
-    #             scores[docs]+=idf*((freq*(k1+1))/(freq+k1*(1-b+b*ldoc/avgl)))
-    #     except KeyError:
-    #         pass
+
     for word in tokens:
         if word not in index:
             continue
@@ -30,13 +21,6 @@ def search(query,index,doc_len,k=10,k1=1.5,b=0.75):
 
     bst=heapq.nlargest(k,scores.items(),key= lambda x:x[1])
     return bst
-
-
-
-# if __name__ == "__main__":
-#     docs = {"a": "cell cell dna", "b": "cell", "c": "protein dna rna virus"}
-#     index, doc_len = build_index(docs)
-#     print(search("cell", index, doc_len))
 
 if __name__ == "__main__":
     docs = load_corpus("data/scifact/corpus.jsonl")
