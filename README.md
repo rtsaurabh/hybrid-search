@@ -73,7 +73,3 @@ python ivf.py         # IVF table
 | `evaluate.py` | Recall@k |
 | `benchmark.py` | Search times |
 | `ivf.py` | IVF experiment |
-
-## Note
-
-Built with AI guidance. The IVF module was largely AI-written, and I plan to reimplement it myself.
