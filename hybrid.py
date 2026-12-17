@@ -2,7 +2,7 @@
 from collections import defaultdict
 import heapq
 
-def hybrid_search(query,search_fns,k=10,depth=100):
+def hybrid_search(query,search_fns,k=10,depth=10):
     scores=defaultdict(float)
     
     for fns in search_fns:
